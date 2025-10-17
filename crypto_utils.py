@@ -1,32 +1,56 @@
+
+from cryptography.fernet import Fernet
 import os
-from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 KEY_FILE = "secret.key"
 
-def generate_key():
-    key = AESGCM.generate_key(bit_length=256)
-    with open(KEY_FILE, "wb") as f:
-        f.write(key)
+def load_key():
+    """Load or generate a secret key for encryption."""
+    if os.path.exists(KEY_FILE):
+        with open(KEY_FILE, "rb") as f:
+            key = f.read()
+        try:
+            Fernet(key)
+        except:
+            key = Fernet.generate_key()
+            with open(KEY_FILE, "wb") as f:
+                f.write(key)
+    else:
+        key = Fernet.generate_key()
+        with open(KEY_FILE, "wb") as f:
+            f.write(key)
     return key
 
-def load_key():
-    if not os.path.exists(KEY_FILE):
-        return generate_key()
-    with open(KEY_FILE, "rb") as f:
-        return f.read()
+fernet = Fernet(load_key())
 
-# 🔹 Encrypt text
-def encrypt_text(plaintext: str) -> bytes:
-    key = load_key()
-    aesgcm = AESGCM(key)
-    nonce = os.urandom(12)  # unique random nonce
-    ciphertext = aesgcm.encrypt(nonce, plaintext.encode(), None)
-    return nonce + ciphertext  # prepend nonce for decryption
+def encrypt_text(message: str):
+    """Encrypt a text message."""
+    token = fernet.encrypt(message.encode())
+    return token
+import base64
 
-# 🔹 Decrypt text
-def decrypt_text(ciphertext: bytes) -> str:
-    key = load_key()
-    aesgcm = AESGCM(key)
-    nonce, ct = ciphertext[:12], ciphertext[12:]
-    plaintext = aesgcm.decrypt(nonce, ct, None)
-    return plaintext.decode()
+def encrypt_text_safe(message: str):
+    """
+    Encrypts a text message and makes it safe for steganography (Base64 encoded).
+    """
+    token = fernet.encrypt(message.encode())     # Encrypt (binary output)
+    safe_text = base64.b64encode(token).decode() # Convert to readable text
+    return safe_text
+
+import base64
+
+def decrypt_text_safe(encoded_text: str):
+    """
+    Decodes Base64 string and decrypts. This version auto-fixes Base64 padding (robust).
+    """
+    # Clean whitespace/newlines just in case
+    s = ''.join(encoded_text.split())
+
+    # Fix padding if needed
+    missing_padding = (-len(s)) % 4
+    if missing_padding:
+        s += '=' * missing_padding
+
+    token = base64.b64decode(s)
+    decrypted = fernet.decrypt(token).decode()
+    return decrypted

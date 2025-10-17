@@ -1,34 +1,38 @@
+
 from flask import Flask, render_template, request
-from crypto_utils import encrypt_text, decrypt_text
+import os
+from crypto_utils import encrypt_text_safe
+from video_analyzer import analyze_video
 
 app = Flask(__name__)
 
+UPLOAD_FOLDER = "static/uploads"
+os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+
 @app.route("/", methods=["GET", "POST"])
 def index():
-    encrypted_text = None
-    decrypted_text = None
-    original_text = None
+    analysis_result = None
+    encrypted_alert = None
 
     if request.method == "POST":
-        if "encrypt" in request.form:  # User clicked Encrypt
-            original_text = request.form.get("message")
-            if original_text:
-                encrypted_text = encrypt_text(original_text)
-        elif "decrypt" in request.form:  # User clicked Decrypt
-            encrypted_input = request.form.get("encrypted_message")
-            if encrypted_input:
-                # Convert string back to bytes (safe way)
-                try:
-                    encrypted_bytes = eval(encrypted_input)  # ⚠️ simple demo only
-                    decrypted_text = decrypt_text(encrypted_bytes)
-                except Exception as e:
-                    decrypted_text = f"Error: {str(e)}"
+        video_file = request.files.get("video")
+
+        if video_file:
+            video_path = os.path.join(UPLOAD_FOLDER, video_file.filename)
+            video_file.save(video_path)
+
+            # Analyze the uploaded video
+            analysis_result = analyze_video(video_path)
+
+            # Only encrypt alert if suspicious movement detected
+            if "Suspicious" in analysis_result:
+                alert_message = "⚠️ Alert: Suspicious movement detected in the uploaded video!"
+                encrypted_alert = encrypt_text_safe(alert_message)
 
     return render_template(
         "index.html",
-        encrypted_text=encrypted_text,
-        decrypted_text=decrypted_text,
-        original_text=original_text
+        analysis_result=analysis_result,
+        encrypted_alert=encrypted_alert
     )
 
 if __name__ == "__main__":
