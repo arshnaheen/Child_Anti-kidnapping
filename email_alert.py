@@ -6,12 +6,12 @@ from crypto_utils import encrypt_text   # or from crypto_utils if that’s your 
 import base64
 
 SENDER_EMAIL = 'arshinaheen@gmail.com'
-APP_PASSWORD = ''
+APP_PASSWORD = 'avevjsxbydxrhbol'
 RECEIVER_EMAIL = 'arshi.cse.rymec@gmail.com'
 BASE_IMAGE = 'base_image.png'
 SECRET_IMAGE = 'secret_alert.png'
 
-DEFAULT_MESSAGE = "⚠️ Suspicious movement detected in uploaded video! Please check immediately."
+DEFAULT_MESSAGE = "⚠️ Suspicious movement detected with the child ,He or She is not safe ! Please check immediately."
 
 def send_email_alert(message_text=None):
     if message_text is None:

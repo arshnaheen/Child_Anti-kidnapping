@@ -8,21 +8,20 @@
     <!-- Font Awesome for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-M6lPZEv+AaNHgZpU0++R+8vAmxWEXlF9h0VQmPq+hPoHxy4xW58QYxk+3iH6GZIv7tHCps3XKa5rZ/q+L+5y0w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <style>
-        /* ===== General Styles ===== */
         body {
             font-family: 'Roboto', sans-serif;
             margin: 0;
             padding: 0;
             background: linear-gradient(135deg, #121212, #1f1f1f);
-            color: #ebdbdb;
+            color: #59ee2c;
             text-align: center;
         }
 
         h1 {
             margin-top: 40px;
             font-size: 2.8em;
-            color: #79fbf0;
-            text-shadow: 1px 1px 5px rgba(0,0,0,0.6);
+            color: #abf696;
+            text-shadow: 1px 1px 5px rgba(196, 190, 190, 0.6);
         }
 
         .container {
@@ -31,7 +30,6 @@
             padding: 20px;
         }
 
-        /* ===== Hero Banner ===== */
         .hero {
             margin-bottom: 40px;
         }
@@ -45,9 +43,29 @@
             transform: scale(1.02);
         }
 
-        /* ===== Upload Form ===== */
+        /* Live Camera Section */
+        .live-section {
+            background: #0d7e47;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(9, 9, 9, 0.4);
+            margin-bottom: 40px;
+        }
+
+        .live-section h2 {
+            color: #e4ece2;
+            margin-bottom: 15px;
+        }
+
+        .live-section img {
+            width: 80%;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.6);
+            border: 2px solid #04863e;
+        }
+
         form {
-            background: #34693b;
+            background: #4ac270;
             padding: 35px 50px;
             border-radius: 20px;
             box-shadow: 0 10px 25px rgba(20, 18, 18, 0.5);
@@ -76,11 +94,11 @@
             transition: border 0.3s;
         }
         input[type="file"]:hover {
-            border: 1px solid #9ac5de;
+            border: 1px solid #89e7bb;
         }
 
         button {
-            background: #db78e2;
+            background: #e5f1e2;
             border: none;
             color: rgb(15, 15, 15);
             cursor: pointer;
@@ -91,11 +109,10 @@
             transition: 0.3s;
         }
         button:hover {
-            background: #4c7b6c;
+            background: #dfe6e3;
             transform: translateY(-2px);
         }
 
-        /* ===== Result Card ===== */
         .result {
             margin-top: 25px;
             background: #072603;
@@ -121,7 +138,6 @@
             word-wrap: break-word;
         }
 
-        /* ===== Animations ===== */
         @keyframes fadeIn {
             from {opacity: 0;}
             to {opacity: 1;}
@@ -131,7 +147,6 @@
             to {opacity: 1; transform: translateY(0);}
         }
 
-        /* ===== Footer ===== */
         footer {
             margin-top: 50px;
             padding: 20px;
@@ -139,7 +154,6 @@
             font-size: 0.9em;
         }
 
-        /* ===== Icon Styling ===== */
         .fa-video {
             color: #0f1111;
         }
@@ -157,6 +171,15 @@
         <!-- Hero Banner -->
         <div class="hero">
             <img src="static/images/child_banner.jpg" alt="Child Safety Banner">
+        </div>
+
+        <!-- Live Camera Section -->
+        <div class="live-section">
+            <h2>🔴 Live Monitoring Feed (Back Camera)</h2>
+            <img src="{{ url_for('video_feed') }}" alt="Live IP Camera Feed">
+            <p style="margin-top:10px; color:#8fffa8;">
+                Live video stream from your connected IP Webcam (Back Camera)
+            </p>
         </div>
 
         <!-- Upload Form -->
