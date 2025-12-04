@@ -14,7 +14,7 @@ os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 os.makedirs(ALERT_FOLDER, exist_ok=True)
 
 # --- Replace with your actual IP Webcam video URL ---
-IP_CAMERA_URL = "http://192.168.1.109:8080/video"  # Back camera stream
+IP_CAMERA_URL = "http://192.168.1.69:8080/video"  # Back camera stream
 
 # Initialize IP camera
 camera = cv2.VideoCapture(IP_CAMERA_URL)
@@ -48,7 +48,7 @@ def generate_frames():
 
         motion_found = False
         for contour in contours:
-            if cv2.contourArea(contour) > 12000:  # Adjust if too sensitive
+            if cv2.contourArea(contour) > 20000:  # Adjust if too sensitive
                 (x, y, w, h) = cv2.boundingRect(contour)
                 cv2.rectangle(frame, (x, y), (x + w, y + h), (0, 0, 255), 2)
                 motion_found = True
